@@ -6,86 +6,36 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
-  initCountUpObserver();
   initCardTiltEffect();
   initConnectorLineAnimation();
 });
 
 /**
- * 1. Scroll-Triggered Fade-In / Slide-Up Animations (AOS replacement)
+ * 1. Scroll-triggered slide-up.
+ * Sections are readable without this script. It only offsets the ones still below the fold, then slides them in.
  */
 function initScrollAnimations() {
-  const animatedElements = document.querySelectorAll('.fade-up');
-  
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1 // Triggers when 10% of the element is visible
-  };
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const observer = new IntersectionObserver((entries, observer) => {
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+        entry.target.classList.remove('await-reveal');
         observer.unobserve(entry.target); // Run animation once
       }
     });
-  }, observerOptions);
+  }, { threshold: 0.1 }); // Triggers when 10% of the element is visible
 
-  animatedElements.forEach(el => observer.observe(el));
+  document.querySelectorAll('.fade-up').forEach(el => {
+    if (el.closest('.hero') || el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('await-reveal');
+    observer.observe(el);
+  });
 }
 
 /**
- * 2. Number Count-Up Animation for Prize Pool Figures
- */
-function initCountUpObserver() {
-  const counterElements = document.querySelectorAll('.count-up');
-  
-  const observerOptions = {
-    root: null,
-    threshold: 0.2
-  };
-
-  const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCount(entry.target);
-        observer.unobserve(entry.target); // Run count-up once
-      }
-    });
-  }, observerOptions);
-
-  counterElements.forEach(el => observer.observe(el));
-}
-
-function animateCount(el) {
-  const target = parseInt(el.getAttribute('data-target'), 10);
-  const duration = 1500; // Duration of count up in ms
-  const startTime = performance.now();
-
-  function updateCount(currentTime) {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    
-    // Easing: easeOutQuad
-    const ease = progress * (2 - progress);
-    const currentVal = Math.floor(ease * target);
-    
-    // Format to Indian locale (e.g. 8,000 instead of 8000)
-    el.textContent = currentVal.toLocaleString('en-IN');
-    
-    if (progress < 1) {
-      requestAnimationFrame(updateCount);
-    } else {
-      el.textContent = target.toLocaleString('en-IN');
-    }
-  }
-
-  requestAnimationFrame(updateCount);
-}
-
-/**
- * 3. 3D Tilt Effect and Dynamic Spotlight Gradient on Tournament Cards
+ * 2. 3D Tilt Effect and Dynamic Spotlight Gradient on Tournament Cards
  */
 function initCardTiltEffect() {
   const cards = document.querySelectorAll('[data-tilt]');
@@ -126,7 +76,7 @@ function initCardTiltEffect() {
 }
 
 /**
- * 4. SVG Connector Line Drawing Animation on Scroll
+ * 3. SVG Connector Line Drawing Animation on Scroll
  */
 function initConnectorLineAnimation() {
   const glowPath = document.getElementById('glow-path');

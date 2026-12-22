@@ -3,7 +3,36 @@
  * Optimized for Mobile-First responsiveness and high performance on shared hosting
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+/* NC76 (B-39): fonts are served from this site (/fonts/, SIL Open Font License 1.1, see /fonts/README.txt).
+ * No request is made to Google or any other third party. Same faces and fallbacks as /legal/legal-style.css. */
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Orbitron'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url('/fonts/orbitron-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Rajdhani'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('/fonts/rajdhani-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Rajdhani'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('/fonts/rajdhani-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Rajdhani'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('/fonts/rajdhani-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('Helvetica'), local('Liberation Sans'); size-adjust: 106.2%; ascent-override: 91.4%; descent-override: 22.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Orbitron Fallback'; src: local('Arial'), local('Helvetica'), local('Liberation Sans'); size-adjust: 116%; ascent-override: 87.1%; descent-override: 20.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Rajdhani Fallback'; src: local('Arial'), local('Helvetica'), local('Liberation Sans'); size-adjust: 85.2%; ascent-override: 109.2%; descent-override: 41.1%; line-gap-override: 0%; }
 
 :root {
   /* Color Palette */
@@ -28,9 +57,9 @@
   --border-glass-bright: rgba(255, 255, 255, 0.12);
   
   /* Fonts */
-  --font-heading: 'Orbitron', sans-serif;
-  --font-sub: 'Rajdhani', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Orbitron', 'Orbitron Fallback', 'Segoe UI', Arial, sans-serif;
+  --font-sub: 'Rajdhani', 'Rajdhani Fallback', 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   
   /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -47,6 +76,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* keep focused/anchored elements clear of the 70px fixed navbar (WCAG 2.4.11) */
   font-size: 16px;
   background-color: var(--bg-darker);
   overflow-x: hidden;
@@ -326,6 +356,10 @@ section {
 .glitch-title::before,
 .glitch-title::after {
   content: 'NEXUS ARENA';
+  /* NC-15: decorative copy -- the "/ ''" alt text gives it an empty accessible name so a screen
+     reader announces the heading once, not three times (older browsers ignore this line and keep
+     the declaration above). */
+  content: 'NEXUS ARENA' / '';
   position: absolute;
   top: 0;
   left: 0;
@@ -797,6 +831,13 @@ section {
   margin-bottom: 25px;
 }
 
+/* NC-62 (W-01): the purple accent (#a020f0) measured 3.53:1 as text on the card (WCAG 1.4.3 needs
+ * 4.5:1 for this size/weight). Only this text is lightened; the accent still drives the card's
+ * border, glow and button exactly as before. */
+.card-duo .card-schedule {
+  color: #b866f7;
+}
+
 .btn-card-join {
   width: 100%;
   padding: 14px 0;
@@ -955,18 +996,22 @@ section {
   margin: 0 auto;
 }
 
-/* Vertical connector line on mobile */
-.steps-container::before {
+/* Mobile connector (NC78): short segments drawn only in the 40px gaps between steps, so the line
+ * never runs through the step titles or text. */
+.step-item + .step-item::before {
   content: '';
   position: absolute;
-  top: 25px;
-  bottom: 25px;
+  top: -33px;
+  height: 26px;
   left: 50%;
   transform: translateX(-50%);
   width: 2px;
-  background: linear-gradient(to bottom, var(--accent-blue) 0%, var(--accent-purple) 50%, var(--accent-green) 100%);
-  z-index: 5;
+  background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
   box-shadow: 0 0 8px rgba(160, 32, 240, 0.4);
+}
+
+.step-item + .step-item + .step-item::before {
+  background: linear-gradient(to bottom, var(--accent-purple), var(--accent-green));
 }
 
 .step-item {
@@ -986,8 +1031,8 @@ section {
     gap: 20px;
   }
   /* Hide mobile vertical connector on desktop */
-  .steps-container::before {
-    display: none;
+  .step-item + .step-item::before {
+    content: none;
   }
   .step-item {
     flex: 1;
@@ -1049,16 +1094,24 @@ section {
   }
 }
 
-/* Scroll animated SVG Connector line */
+/* Scroll animated SVG Connector line.
+ * NC78: a zero-height anchor placed where the steps row starts (same max-width), so the line always sits behind the
+ * step circles. The old fixed `top: 110px` struck through the section heading. */
 .connector-svg-wrapper {
   display: none; /* Only show on desktop */
-  position: absolute;
-  top: 110px;
-  left: 0;
-  width: 100%;
-  height: 60px;
+  position: relative;
+  height: 0;
+  max-width: 800px;
+  margin: 0 auto;
   pointer-events: none;
   z-index: 5;
+}
+
+.connector-svg-wrapper svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 60px; /* circle diameter on desktop: the path at y=30 runs through the circle centres */
 }
 
 @media(min-width: 768px) {
@@ -1189,17 +1242,26 @@ section {
 }
 
 /* --- ANIMATION / ENTRANCE EFFECTS --- */
+/* NC79: content is never hidden while it waits for a script. The page used to start at opacity 0 and stayed blank when
+ * main.js failed to load. Now the hero entrance is CSS only, and main.js merely offsets sections that are still below the
+ * fold (.await-reveal) and slides them into place. */
 .fade-up {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.fade-up.visible {
-  opacity: 1;
-  transform: translateY(0);
+.fade-up.await-reveal {
+  transform: translateY(30px);
 }
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(30px); }
+}
+.hero .fade-up { animation: heroRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.hero .fade-up.pulse-glow { animation: heroRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards, pulseGlowShadow 2.5s infinite alternate ease-in-out; }
+.hero .delay-1 { animation-delay: 0.1s; }
+.hero .delay-2 { animation-delay: 0.2s; }
+.hero .delay-3 { animation-delay: 0.3s; }
+.hero .delay-4 { animation-delay: 0.4s; }
 
 /* Stagger delay classes for grid layouts */
 .delay-1 { transition-delay: 0.1s; }
@@ -1263,4 +1325,124 @@ section {
   .pulse-glow {
     box-shadow: 0 0 25px rgba(160, 32, 240, 0.5);
   }
+
+  /* NC78: with the animation off, the glitch copies would freeze mid-frame and leave a tear across the title. */
+  .glitch-title::before,
+  .glitch-title::after {
+    content: none;
+  }
+}
+
+/* ---- CF-02A additions: accessibility + expanded footer navigation ---- */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  transform: translateY(-120%); /* NC78: relative to its own height, so it stays hidden at any text size */
+  z-index: 300;
+  background: var(--accent-blue);
+  color: var(--bg-darker);
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.skip-link:focus { top: 10px; transform: none; }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent-green);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 22px;
+  max-width: 980px;
+  margin: 0 auto 28px;
+  padding: 0 20px;
+  text-align: left;
+}
+.footer-col h2 {
+  font-family: var(--font-sub);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.footer-col ul { list-style: none; margin: 0; padding: 0; }
+.footer-col li { margin-bottom: 4px; }
+.footer-col .footer-link { display: inline-flex; align-items: center; min-height: 24px; padding: 4px 0; font-family: var(--font-sub); font-weight: 600; }
+.footer-copyright { padding-left: 20px; padding-right: 20px; }
+
+/* ================= NC76 additions ================= */
+
+/* Header navigation: always visible, no hamburger, no JavaScript. Below 900px the header is part of the page flow
+ * (it scrolls away) so wrapped links can never cover content at 200% text; from 900px it is the fixed 70px bar. */
+.nav-links { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 0 0 0 auto; padding: 0; }
+.nav-links a {
+  display: inline-block; font-family: var(--font-sub); font-weight: 600; font-size: 0.98rem; line-height: 1.4;
+  letter-spacing: 0.04em; color: var(--text-muted); text-decoration: none; padding: 8px 10px; border-radius: 4px;
+}
+.nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+.nav-container { gap: 8px 16px; }
+.nav-btn { margin-left: 8px; }
+.logo { line-height: 1.2; }
+.tagline-badge, .card-mode, .step-num-box { line-height: 1.4; }
+
+@media (max-width: 899px) {
+  .navbar { position: relative; height: auto; min-height: 70px; }
+  .nav-container { height: auto; min-height: 70px; padding-top: 8px; padding-bottom: 8px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+  .nav-links { margin-left: 0; }
+  .nav-btn { display: none; }
+  .hero { min-height: calc(100vh - 70px); }
+}
+@media (min-width: 900px) {
+  .nav-container { flex-wrap: nowrap; }
+  .nav-links { flex-wrap: nowrap; }
+  .nav-btn { display: inline-block; white-space: nowrap; }
+}
+
+/* NC78: phones — fit the links on one row instead of leaving "Contact" alone on a second one. */
+@media (max-width: 479px) {
+  .nav-container { padding-left: 16px; padding-right: 16px; }
+  .nav-links { width: 100%; justify-content: space-between; gap: 2px; }
+  .nav-links a { font-size: 0.92rem; letter-spacing: 0.02em; padding: 8px 4px; }
+}
+/* NC78: tablets — two tidy footer columns rather than three plus one orphan. */
+@media (min-width: 480px) and (max-width: 899px) {
+  .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* NC78: avoid one-word last lines in large headings (ignored by browsers without support). */
+.section-header h2, .cta-panel h2, .step-content h3, .feature-card h3 { text-wrap: balance; }
+
+@media (forced-colors: active) {
+  .card-tournament, .feature-card, .cta-panel { border: 1px solid CanvasText; }
+  a:focus-visible, button:focus-visible { outline: 3px solid Highlight; }
+}
+
+/* NC-47: inline links inside cards and notes must be distinguishable without relying on colour alone (WCAG 1.4.1). */
+.feature-card p a,
+.tournaments-note a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.feature-card p a:hover,
+.tournaments-note a:hover {
+  text-decoration-thickness: 2px;
+}
+.feature-card p a:focus-visible,
+.tournaments-note a:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* NC79: phones, tablets and touch screens — navigation and footer links are at least 44px tall. */
+@media (max-width: 899px), (pointer: coarse) {
+  .nav-container .logo { display: inline-block; padding: 12px 0; min-height: 44px; }
+  .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .footer-col li { margin-bottom: 0; }
+  .footer-col .footer-link { min-height: 44px; }
 }

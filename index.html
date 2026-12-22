@@ -5,17 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- SEO Metadata -->
-  <title>NEXUS ARENA | India's Premium Esports Tournament Platform</title>
-  <meta name="description" content="Download the NEXUS ARENA Android app and compete in Solo, Duo and Squad esports tournaments. Sign in with Google and track your matches in the app.">
-  <meta name="keywords" content="esports platform, gaming app, free fire tournament, pubg mobile, bgmi, cod mobile, esports tournaments, nexus arena, apk download">
-  
+  <title>NEXUS ARENA | Free Fire Esports Tournament Platform</title>
+  <meta name="description" content="Download the NEXUS ARENA Android app to browse Solo, Duo and Squad Free Fire tournament listings. Sign in with Google and set up your player profile in the app.">
+  <meta name="keywords" content="esports platform, gaming app, free fire tournament, esports tournaments, nexus arena, apk download">
+  <link rel="canonical" href="https://nexusarena.live/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NEXUS ARENA">
+  <meta property="og:title" content="NEXUS ARENA | Free Fire Esports Tournament Platform">
+  <meta property="og:description" content="Android app to browse Solo, Duo and Squad Free Fire tournament listings. Tournament joining is not available yet.">
+  <meta property="og:url" content="https://nexusarena.live/">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050508">
+
   <!-- Favicon placeholder (Gaming theme) -->
-  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23a020f0%22>🎮</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23a020f0%22>🎮</text></svg>">
   
+  <!-- Self-hosted fonts (SIL OFL 1.1): preloaded so they arrive with the stylesheet; no third-party font requests -->
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/orbitron-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
   <!-- Custom Styles -->
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Background Orbs and Grid -->
   <div class="glowing-bg-orbs">
@@ -25,11 +41,18 @@
   <div class="grid-overlay"></div>
 
   <!-- Navigation Bar -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary">
     <div class="nav-container">
-      <a href="#" class="logo" id="nav-logo">
+      <a href="/" class="logo" id="nav-logo" aria-label="NEXUS ARENA home">
         NEXUS <span>ARENA</span>
       </a>
+      <ul class="nav-links">
+        <li><a href="/about/">About</a></li>
+        <li><a href="/tournament-rules/">Rules</a></li>
+        <li><a href="/fair-play-policy/">Fair play</a></li>
+        <li><a href="/payment-information/">Payments</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
       <!-- Small sticky download button for ease of access -->
       <a href="downloads/nexus-arena-v1.0.6.apk?v=7" download="nexus-arena.apk" class="nav-btn" id="nav-download-btn">
         DOWNLOAD APK
@@ -37,13 +60,14 @@
     </div>
   </nav>
 
+  <main id="main-content">
   <!-- Hero Section -->
   <section class="hero" id="home">
     <div class="container hero-content">
       
       <!-- Tagline Badge -->
       <div class="tagline-badge fade-up">
-        India's Premium Esports Platform
+        Free Fire Esports Platform
       </div>
 
       <!-- Glitching Logo Title -->
@@ -51,7 +75,7 @@
 
       <!-- Subtitle -->
       <p class="hero-description fade-up delay-2">
-        Compete in Solo, Duo, and Squad esports matches. Climb the leaderboard and track your results, all from one Android app.
+        Browse Solo, Duo and Squad Free Fire tournament listings, set up your player profile and get match notifications, all from one Android app. Tournament joining is not available yet.
       </p>
 
       <!-- Main Download Button -->
@@ -97,7 +121,7 @@
       <!-- Section Header -->
       <div class="section-header purple-header fade-up">
         <h2>Choose Your Format</h2>
-        <p>Solo, Duo or Squad. Download the app to see which tournaments are open right now.</p>
+        <p>Solo, Duo or Squad. Download the app to browse the current tournament listings.</p>
       </div>
 
       <!-- Tournament Cards Grid -->
@@ -111,7 +135,7 @@
             <div class="card-prize card-format">Go Solo</div>
           </div>
           <div class="card-schedule">Details in app</div>
-          <a href="downloads/nexus-arena-v1.0.6.apk?v=7" download="nexus-arena.apk" class="btn-card-join" id="join-solo-btn">
+          <a href="downloads/nexus-arena-v1.0.6.apk?v=7" download="nexus-arena.apk" class="btn-card-join" id="get-app-solo-btn">
             GET THE APP
           </a>
         </div>
@@ -124,7 +148,7 @@
             <div class="card-prize card-format">Team Up</div>
           </div>
           <div class="card-schedule">Details in app</div>
-          <a href="downloads/nexus-arena-v1.0.6.apk?v=7" download="nexus-arena.apk" class="btn-card-join" id="join-duo-btn">
+          <a href="downloads/nexus-arena-v1.0.6.apk?v=7" download="nexus-arena.apk" class="btn-card-join" id="get-app-duo-btn">
             GET THE APP
           </a>
         </div>
@@ -137,14 +161,14 @@
             <div class="card-prize card-format">Full Squad</div>
           </div>
           <div class="card-schedule">Details in app</div>
-          <a href="downloads/nexus-arena-v1.0.6.apk?v=7" download="nexus-arena.apk" class="btn-card-join" id="join-squad-btn">
+          <a href="downloads/nexus-arena-v1.0.6.apk?v=7" download="nexus-arena.apk" class="btn-card-join" id="get-app-squad-btn">
             GET THE APP
           </a>
         </div>
 
       </div>
 
-      <p class="tournaments-note fade-up">Tournament availability, entry terms and any prizes are shown inside the app and may change. See our <a href="/terms-of-service">Terms of Service</a>.</p>
+      <p class="tournaments-note fade-up">Tournament availability, entry terms and any prizes are shown inside the app and may change. See our <a href="/tournament-rules/">Tournament Rules</a> and <a href="/terms-of-service/">Terms and Conditions</a>.</p>
 
     </div>
   </section>
@@ -179,7 +203,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
           </div>
           <h3>Wallet &amp; History</h3>
-          <p>View your wallet and activity history in the app. Payment and withdrawal features are not generally available yet and will be announced when ready.</p>
+          <p>View your wallet and activity history in the app. Deposits, paid entry, withdrawals and cash payouts are not currently available. Any future paid feature will be announced here only after the required approvals.</p>
         </div>
 
         <!-- Feature 3 -->
@@ -214,7 +238,7 @@
       <!-- Section Header -->
       <div class="section-header green-header fade-up">
         <h2>How It Works</h2>
-        <p>Three simple steps to transition from casual player to arena champion.</p>
+        <p>Three simple steps to get started.</p>
       </div>
 
       <!-- SVG Connector Line (Desktop Only) -->
@@ -259,8 +283,8 @@
         <div class="step-item fade-up delay-3">
           <div class="step-num-box">3</div>
           <div class="step-content">
-            <h3>Play &amp; Track Results</h3>
-            <p>Compete, follow match results and keep an eye on your progress in the app.</p>
+            <h3>Stay Updated</h3>
+            <p>Follow tournament details and in-app notifications. Joining tournaments is not available yet; this page will be updated before it is.</p>
           </div>
         </div>
 
@@ -269,15 +293,46 @@
     </div>
   </section>
 
+  <!-- Platform transparency (NC-47): what the software does, what is offered now, what is only proposed -->
+  <section class="features" id="status-section" aria-labelledby="status-heading">
+    <div class="container">
+      <div class="section-header blue-header fade-up">
+        <h2 id="status-heading">What Is Available, And What Is Not</h2>
+        <p>A plain statement of the platform's current status. It is updated before anything changes.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-up delay-1">
+          <h3>Offered in the app</h3>
+          <p>Google sign-in, a player profile, Solo, Duo and Squad Free Fire tournament listings and in-app notifications. Tournament registration, and the match-room access that depends on it, is not currently available in the production service. No entry fee is charged and no prize money is paid through the app or this website at present.</p>
+        </div>
+        <div class="feature-card fade-up delay-2">
+          <h3>Financial features</h3>
+          <p>The Nexus Arena software contains a wallet and functions for entry fees, prize settlement and withdrawals. Nexus Arena states that deposits, paid entry, withdrawals and cash payouts are not currently available. Any paid feature would be offered only after the required legal and payment-provider approvals, and this website would be updated first. See <a href="/payment-information/">Payment Information</a> and <a href="/withdrawals-and-availability/">Withdrawals &amp; Availability</a>.</p>
+        </div>
+        <div class="feature-card fade-up delay-3">
+          <h3>Not claimed</h3>
+          <p>No gaming licence, registration or determination under India's online-gaming law is on record for Nexus Arena, and its Udyam registration is not one. How the proposed paid model would be classified has not been decided; see <a href="/responsible-participation/">Responsible Participation</a>. Nexus Arena is independent of Garena and the publisher of Free Fire, and claims no payment-provider partnership or approval.</p>
+        </div>
+        <div class="feature-card fade-up delay-4">
+          <h3>Support and your data</h3>
+          <p>Email <a href="mailto:booyahbattle.esports@gmail.com">booyahbattle.esports@gmail.com</a> for support. To ask for account and data deletion, follow <a href="/account-data-deletion/">Account &amp; Data Deletion</a>. Complaints follow <a href="/grievance-redressal/">Grievance &amp; Disputes</a>. How the service is delivered is explained in <a href="/service-delivery/">Service Delivery</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- Final Call-To-Action (CTA) Section -->
   <section class="final-cta" id="cta-section">
     <div class="container">
       
       <div class="cta-panel fade-up">
-        <h2>Ready to Compete?</h2>
+        <h2>Ready to Get Started?</h2>
         <p>
           Download the Nexus Arena Android app today. Sign in securely with your Google account and explore the match formats available in the app.
         </p>
+        <a href="downloads/nexus-arena-v1.0.6.apk?v=7" download="nexus-arena.apk" class="btn-download" id="cta-download-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          DOWNLOAD NOW
+        </a>
         
 
         <!-- Trust Badges Underneath -->
@@ -302,26 +357,59 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer Section -->
   <footer class="footer">
     <div class="container">
       
       <!-- Footer Brand Info -->
       <div class="footer-logo">NEXUS <span>ARENA</span></div>
-      <div class="footer-tagline">India's Premium Esports Tournament Platform</div>
+      <div class="footer-tagline">Esports Tournament Platform</div>
 
-      <!-- Legal & Navigation Links (Rule 5 Crawlable Public Links) -->
-      <div class="footer-legal-links">
-        <a href="/privacy-policy" class="footer-link">Privacy Policy</a>
-        <span class="footer-link-sep">•</span>
-        <a href="/terms-of-service" class="footer-link">Terms of Service</a>
-        <span class="footer-link-sep">•</span>
-        <a href="mailto:booyahbattle.esports@gmail.com" class="footer-link">Contact Support</a>
-      </div>
+      <!-- Legal & Navigation Links (crawlable public links) -->
+      <nav class="footer-columns" aria-label="Company and legal pages">
+        <div class="footer-col">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about/" class="footer-link">About Us</a></li>
+            <li><a href="/contact/" class="footer-link">Contact Us</a></li>
+            <li><a href="/service-delivery/" class="footer-link">Service Delivery</a></li>
+            <li><a href="/grievance-redressal/" class="footer-link">Grievance &amp; Disputes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Policies</h2>
+          <ul>
+            <li><a href="/privacy-policy/" class="footer-link">Privacy Policy</a></li>
+            <li><a href="/terms-of-service/" class="footer-link">Terms &amp; Conditions</a></li>
+            <li><a href="/refund-cancellation-policy/" class="footer-link">Refund &amp; Cancellation</a></li>
+            <li><a href="/account-data-deletion/" class="footer-link">Account &amp; Data Deletion</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Play</h2>
+          <ul>
+            <li><a href="/tournament-rules/" class="footer-link">Tournament Rules</a></li>
+            <li><a href="/fair-play-policy/" class="footer-link">Fair Play Policy</a></li>
+            <li><a href="/responsible-participation/" class="footer-link">Responsible Participation</a></li>
+            <li><a href="/account-suspension-policy/" class="footer-link">Suspension &amp; Bans</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Payments</h2>
+          <ul>
+            <li><a href="/payment-information/" class="footer-link">Payment Information</a></li>
+            <li><a href="/withdrawals-and-availability/" class="footer-link">Withdrawals &amp; Availability</a></li>
+            <li><a href="mailto:booyahbattle.esports@gmail.com" class="footer-link">Email Support</a></li>
+            <li><a href="tel:+919370195794" class="footer-link">+91 9370195794</a></li>
+          </ul>
+        </div>
+      </nav>
 
       <!-- Copyright Details -->
       <div class="footer-copyright">
-        &copy; 2026 NEXUS ARENA. All Rights Reserved. All game logos and images are trademarks of their respective owners.
+        &copy; 2026 NEXUS ARENA. All Rights Reserved. Udyam registration UDYAM-MH-01-0306753 (Micro Enterprise), Akolner, Ahmednagar, Maharashtra, India &mdash; 414005. Udyam registration is not a gaming licence or regulatory approval. All game names, logos and images are trademarks of their respective owners. Nexus Arena is an independent platform and is not affiliated with, endorsed by or sponsored by Garena or the publisher of Free Fire.
       </div>
 
     </div>
