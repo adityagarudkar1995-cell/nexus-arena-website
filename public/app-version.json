@@ -1,12 +1,12 @@
 {
-    "latestVersionName":  "1.0.6",
-    "latestVersionCode":  7,
+    "latestVersionName":  "1.0.7",
+    "latestVersionCode":  8,
     "minSupportedVersionCode":  1,
     "forceUpdate":  false,
-    "apkUrl":  "https://nexusarena.live/downloads/nexus-arena-v1.0.6.apk?v=7",
+    "apkUrl":  "https://nexusarena.live/downloads/nexus-arena-v1.0.7.apk?v=8",
     "changelog":  [
-                      "Weekly tournaments fixed",
-                      "Join match improved",
-                      "UI and performance improvements"
+                      "Unused payment component removed",
+                      "Clear message and retry when the connection fails",
+                      "Account data cleared on sign-out"
                   ]
 }
