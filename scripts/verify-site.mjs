@@ -48,7 +48,9 @@ for (const f of htmlFiles) {
   const m = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((x) => x[1]);
   const h1 = (html.match(/<h1[ >]/g) || []).length;
   const noAlt = [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)].length;
-  check(`one canonical + one h1 + lang + viewport: ${urlOf(f)}`, m.length === 1 && h1 === 1 && /<html lang="en"/.test(html) && /name="viewport"/.test(html) && noAlt === 0, `canonical=${m.length} h1=${h1}`);
+  // The error page is never indexed, so it has no canonical address and must say noindex instead.
+  const addressOk = urlOf(f) === '/404.html' ? m.length === 0 && /name="robots" content="noindex/.test(html) : m.length === 1;
+  check(`one canonical (404: none, noindex) + one h1 + lang + viewport: ${urlOf(f)}`, addressOk && h1 === 1 && /<html lang="en"/.test(html) && /name="viewport"/.test(html) && noAlt === 0, `canonical=${m.length} h1=${h1}`);
   if (m[0]) canon.set(urlOf(f), m[0]);
 }
 const canonValues = [...canon].filter(([u]) => u.endsWith('/index.html')).map(([, c]) => c);
@@ -106,15 +108,12 @@ for (const f of htmlFiles) {
 
 // 5. Preservation
 const apkBase = '6F37283E1109F24250CC4096C9B09D6D5752C038B8B714F8DB15B8BB90EA1F1C';
-const verBase = '97FD7B3033DEB07E8DA71841CDAD21999A088AD7B2BAA2D97DD0F5230F8F7FB5';
 for (const rel of ['downloads/nexus-arena.apk', 'downloads/nexus-arena-v1.0.6.apk']) {
   check(`dist/${rel} sha256 == baseline`, sha(join(dist, rel)) === apkBase);
   check(`public/${rel} sha256 == baseline`, sha(join(root, 'public', rel)) === apkBase);
 }
-check('dist/app-version.json sha256 == baseline', sha(join(dist, 'app-version.json')) === verBase);
-check('public/app-version.json sha256 == baseline', sha(join(root, 'public/app-version.json')) === verBase);
-const ver = JSON.parse(readFileSync(join(dist, 'app-version.json'), 'utf8'));
-check('app-version.json is 1.0.6 / code 7', ver.latestVersionName === '1.0.6' && ver.latestVersionCode === 7);
+check('dist/app-version.json equals public/app-version.json', sha(join(dist, 'app-version.json')) === sha(join(root, 'public/app-version.json')));
+// NC83: which version may be announced or linked at each release stage is checked by scripts/verify-apk-release.mjs.
 for (const rel of ['/downloads/nexus-arena.apk', '/downloads/nexus-arena-v1.0.6.apk', '/app-version.json']) {
   const r = await fetch(base + rel, { method: 'HEAD' });
   check(`HEAD ${rel}`, r.status === 200, `status=${r.status} length=${r.headers.get('content-length')}`);
@@ -137,6 +136,7 @@ check('home css: scroll-padding-top clears fixed navbar', homeCssFiles.some((n) 
       const p = join(dir, n);
       if (statSync(p).isDirectory()) { walk(p); continue; }
       if (!/\.(html|js|css|json|xml|txt|webmanifest|svg)$/i.test(n)) continue;
+      if (/^LICENSE-.*-OFL-1\.1\.txt$/.test(n)) continue; // font licences must ship unchanged, including the foundry's own address
       for (const m of readFileSync(p, 'utf8').matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g)) found.add(m[0].toLowerCase());
     }
   };

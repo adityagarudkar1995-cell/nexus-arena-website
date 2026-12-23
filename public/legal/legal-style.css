@@ -426,7 +426,7 @@ body {
 }
 .skip-link:focus { top: 10px; transform: none; }
 
-a:focus-visible, button:focus-visible {
+a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 3px solid var(--accent-green);
   outline-offset: 3px;
   border-radius: 3px;

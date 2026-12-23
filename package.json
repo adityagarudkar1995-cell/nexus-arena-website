@@ -13,6 +13,7 @@
     "verify:consistency": "node scripts/verify-consistency.mjs",
     "verify:legal": "node scripts/verify-legal-content.mjs",
     "verify:links": "node scripts/verify-app-link-map.mjs --dist dist",
+    "verify:apk": "node scripts/verify-apk-release.mjs --dist dist",
     "verify:thirdparty": "node scripts/verify-no-third-party.mjs --dist dist",
     "check:browser": "node scripts/check-browser.mjs --dist dist",
     "serve:static": "node scripts/serve-static.mjs --root dist",

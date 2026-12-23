@@ -36,6 +36,7 @@ export const APP = {
   version: '1.0.6',
   code: 7,
   url: '/downloads/nexus-arena-v1.0.6.apk?v=7',
+  saveAs: 'nexus-arena.apk',
   sizeMb: '62.7',
   minAndroid: '7.0',
   packageName: 'com.nexusarena.mobile_flutter',

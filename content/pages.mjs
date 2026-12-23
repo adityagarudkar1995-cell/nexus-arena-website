@@ -521,7 +521,7 @@ export const PAGES = [
     description: 'Download the Nexus Arena Android app: current version, file details, requirements and installation steps.',
     body: [
       sec('1. Current version', `
-        <p><a href="${APP.url}" download="nexus-arena.apk" class="contact-link"><strong>Download Nexus Arena ${APP.version} for Android</strong></a></p>
+        <p><a href="${APP.url}" download="${APP.saveAs}" class="contact-link"><strong>Download Nexus Arena ${APP.version} for Android</strong></a></p>
         <ul>
           <li><strong>Version:</strong> ${APP.version} (build ${APP.code})</li>
           <li><strong>File size:</strong> ${APP.sizeMb} MB</li>
@@ -540,7 +540,7 @@ export const PAGES = [
         </ol>
         <p>The app is distributed from this website only. It is not listed on Google Play. Do not install a copy from any other source.</p>`),
       sec('3. Updates', `
-        <p>The app checks this website for a newer version and can download it. Android asks you to confirm before an update is installed.</p>`),
+        <p>When it starts, the app asks our server whether a newer version is available. If there is one, the app can download it from this website, or you can download it from this page yourself. Android asks you to confirm before an update is installed.</p>`),
       sec('4. Before you install', `
         <p>The app is only for people aged 18 or over. Read the ${link('privacy-policy', 'Privacy Policy')} and the ${link('terms-of-service', 'Terms and Conditions')}. If the installation does not work, see ${link('support', 'Support and FAQ')}.</p>`),
     ].join('\n'),
