@@ -1,16 +1,17 @@
 // Shared constants for the generated merchant/legal pages.
 // REVIEW_MODE = true  -> every generated page carries a visible "draft for owner/legal review"
 //                        banner and <meta name="robots" content="noindex">, and the sitemap is NOT
-//                        extended. Flip to false ONLY after written owner + legal sign-off, and only
-//                        after every OWNER placeholder has been replaced (the generator enforces this
-//                        with --release).
-export const REVIEW_MODE = true;
+//                        extended.
+// NC81 (23 Dec 2026): false. The owner authorised conservative, factual wording for an accurate public
+// release (NC81 master prompt, phases 1 and 2), and no placeholder is left. This is an OWNER editorial
+// decision. No counsel has reviewed the pages; scripts/release-gate.mjs still reports that separately.
+export const REVIEW_MODE = false;
 
 export const SITE = 'https://nexusarena.live';
 export const BRAND = 'Nexus Arena';
 export const SUPPORT_EMAIL = 'booyahbattle.esports@gmail.com'; // owner-confirmed official business support email (NC70-MP, 21 Dec 2026); also on the Shops & Establishments intimation
-export const LAST_UPDATED = '21 December 2026';
-export const LAST_UPDATED_ISO = '2026-12-21';
+export const LAST_UPDATED = '23 December 2026';
+export const LAST_UPDATED_ISO = '2026-12-23';
 
 // Owner-confirmed public business facts (NC-17, from the owner-supplied Udyam certificate).
 // Deliberately excluded: the certificate's personal email, social category, street-level address,
@@ -23,15 +24,22 @@ export const BUSINESS = {
   activity: 'Services (NIC 62099 — other information technology and computer service activities n.e.c.)',
   udyamRegistered: '13 July 2026',
   location: 'Akolner, Ahmednagar (Ahilyanagar), Maharashtra, India — 414005',
-  phoneDisplay: '+91 9370195794',
-  phoneTel: '+919370195794',
-  // NC70-MP (21 Dec 2026): owner-confirmed constitution (owner instruction + Udyam "Type of Organisation:
-  // Proprietary" + Shops & Establishments Form F "Self Ownership (Proprietary)"). Proprietor name is the
-  // Udyam "Owner Name" field (not the premises field). GST status is the Udyam "Do you have GSTIN: No"
-  // field as printed 10 Nov 2026; the owner must confirm it is still current before publication.
-  proprietor: 'Aditya Jalandar Garudkar',
+  // NC70-MP (21 Dec 2026): owner-confirmed constitution (owner instruction + Udyam + Shops & Establishments).
   constitution: 'Sole proprietorship',
-  gst: 'Not registered for GST (no GSTIN is held)',
+  // NC81: three facts are deliberately NOT here, because the owner has not confirmed them for publication:
+  // a support telephone number, the proprietor's personal name and the current GST status.
+};
+
+// The Android app that visitors can really download today. Checked on 23 Dec 2026 against the live file.
+// Change these values only after a new, original-key-signed APK is live and its hash has been compared.
+export const APP = {
+  version: '1.0.6',
+  code: 7,
+  url: '/downloads/nexus-arena-v1.0.6.apk?v=7',
+  sizeMb: '62.7',
+  minAndroid: '7.0',
+  packageName: 'com.nexusarena.mobile_flutter',
+  sha256: '6f37283e1109f24250cc4096c9b09d6d5752c038b8b714f8db15b8bb90ea1f1c',
 };
 
 // Placeholder for any business fact the owner has not supplied. Rendered visibly and

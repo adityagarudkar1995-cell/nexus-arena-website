@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { APP } from '../content/site-config.mjs';
 
 const args = process.argv.slice(2);
 const val = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
@@ -41,7 +42,7 @@ if (live) {
 check('pages loaded', pages.length > 0 && pages.every((p) => p.status === 200), `${pages.length} pages`);
 
 // ---- rules: [name, regex, applies-to predicate]
-const legalLike = (u) => /^\/(legal\/|privacy-policy|terms-of-service|refund|account-|grievance|fair-play|responsible|payment-|withdrawals|tournament-rules|about|contact|service-delivery)/.test(u);
+const legalLike = (u) => /^\/(legal\/|privacy-policy|terms-of-service|refund|account-|grievance|fair-play|responsible|payment-|withdrawals|tournament-rules|about|contact|service-delivery|support|download)/.test(u);
 const RULES = [
   ['no other-game claims (BGMI/PUBG/Call of Duty/Krafton/Activision)', /\b(BGMI|PUBG|Call of Duty|COD Mobile|Krafton|Activision)\b/i, () => true],
   ['no unsupported free-only marketing (free-to-play / free tournaments)', /free[- ]to[- ]play|free tournaments?|100% free|completely free/i, () => true],
@@ -49,6 +50,10 @@ const RULES = [
   ['no unconditional refund/forfeiture claim', /(?:will be|are|is) refunded|non-?refundable|forfeit/i, legalLike],
   ['no payment-provider name (no partnership/integration claim)', /cashfree|razorpay|paytm|phonepe|vyapar/i, () => true],
   ['no positive financial-availability claim', /(?:deposits?|withdrawals?|payouts?)\s+(?:are|is)\s+(?:now\s+)?(?:available|live|open|supported)/i, () => true],
+  // NC81: owner instruction of 23 Dec 2026 (nothing unconfirmed on a public page).
+  ['no telephone number (none is confirmed for publication)', /\+91[\s-]?\d|\b[6-9]\d{4}[\s-]?\d{5}\b/, () => true],
+  ['no "esports" or official-recognition wording', /\be-?sports?\b(?!@)|officially recogni[sz]ed|official partner|garena partner/i, () => true],
+  ['no crash-log collection claim', /crash logs?/i, () => true],
   ['no legal-approval / licence / certification claim', /legally approved|government approved|licensed by|certified by|rng certified|registered e-?sports/i, () => true],
 ];
 for (const pg of pages) {
@@ -75,6 +80,9 @@ if (!live) {
       check(`${pg.url}: alias content identical to canonical ${canon[0]} (single source of truth)`, !!clean && mainText(clean.html) === mainText(pg.html));
     }
   }
+  // ---- NC81: every download link on every page is the one published APK described in site-config.mjs
+  const dl = pages.flatMap((p) => [...p.html.matchAll(/href="\/?(downloads\/[^"]*)"/g)].map((m) => [p.url, '/' + m[1]]));
+  check('every download link is the published APK from site-config.mjs', dl.length >= 6 && dl.every(([, h]) => h === APP.url), `${dl.length} links; ${dl.filter(([, h]) => h !== APP.url).map((x) => x.join(' -> ')).slice(0, 3).join('; ')}`);
   // ---- NC-47: homepage must carry the merchant-transparency content and reach every required policy
   const home = byUrl.get('/');
   check('homepage present', !!home);
@@ -88,7 +96,7 @@ if (!live) {
     check('homepage states current availability of paid features without promising them', /not currently available/.test(t) && /only after the required legal and payment-provider approvals/.test(t));
     check('homepage makes no licence/approval claim and claims no provider partnership', /No gaming licence, registration or determination/.test(t) && /claims no payment-provider partnership or approval/.test(t));
     const hrefs = new Set([...home.html.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]));
-    for (const need of ['/privacy-policy/', '/terms-of-service/', '/refund-cancellation-policy/', '/payment-information/', '/withdrawals-and-availability/', '/grievance-redressal/', '/account-data-deletion/', '/contact/', '/about/', '/tournament-rules/', '/fair-play-policy/', '/responsible-participation/', '/account-suspension-policy/']) {
+    for (const need of ['/privacy-policy/', '/terms-of-service/', '/refund-cancellation-policy/', '/payment-information/', '/withdrawals-and-availability/', '/grievance-redressal/', '/account-data-deletion/', '/contact/', '/about/', '/tournament-rules/', '/fair-play-policy/', '/responsible-participation/', '/account-suspension-policy/', '/support/', '/download/', '/service-delivery/']) {
       check(`homepage links to ${need}`, hrefs.has(need));
     }
     check('homepage has a support e-mail link', /href="mailto:booyahbattle\.esports@gmail\.com"/.test(home.html));
@@ -96,7 +104,7 @@ if (!live) {
   // ---- final mode
   if (final) {
     for (const pg of pages.filter((p) => legalLike(p.url) || p.url === '/')) {
-      const alias = pg.url.startsWith('/legal/');
+      const alias = pg.url.startsWith('/legal/') || pg.url === '/about.html' || pg.url === '/contact.html'; // permanent app-link aliases; canonical checked above
       check(`${pg.url}: no draft banner (final)`, !/Draft for owner and legal review/.test(pg.html));
       check(`${pg.url}: no OWNER/LEGAL placeholder (final)`, !/OWNER TO SUPPLY|OWNER TO CONFIRM|LEGAL REVIEW REQUIRED|owner-field/.test(pg.html));
       const robots = (pg.html.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || '';

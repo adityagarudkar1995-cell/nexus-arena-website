@@ -26,7 +26,7 @@ const PAGES = [
 ];
 const FOOTER = ['/about/', '/contact/', '/privacy-policy/', '/terms-of-service/', '/refund-cancellation-policy/',
   '/account-data-deletion/', '/grievance-redressal/', '/tournament-rules/', '/fair-play-policy/',
-  '/responsible-participation/', '/account-suspension-policy/', '/payment-information/', '/withdrawals-and-availability/'];
+  '/responsible-participation/', '/account-suspension-policy/', '/payment-information/', '/withdrawals-and-availability/', '/service-delivery/', '/support/', '/download/'];
 
 let failures = 0;
 const check = (name, ok, detail = '') => {
@@ -51,9 +51,9 @@ for (const [path, titleHint] of PAGES) {
   check(`${path}: substantial content (>=1500 chars) and one h1`, body.length >= 1500 && (html.match(/<h1[ >]/g) || []).length === 1, `${body.length} chars`);
   check(`${path}: viewport meta (mobile rendering prerequisite)`, /name="viewport"/.test(html));
   check(`${path}: no login/password form`, !/type=["']password["']/i.test(html));
-  // /legal/*.html are permanent app-link aliases: "noindex, follow" plus a canonical to the clean route is intended
+  // /legal/*.html, /about.html and /contact.html are permanent app-link aliases: "noindex, follow" plus a canonical to the clean route is intended
   // even in a final release (duplicate-content control), so it is not a draft marker on those paths.
-  const aliasNoindexOk = path.startsWith('/legal/') && /name="robots" content="noindex, follow"/.test(html) && /<link rel="canonical"/.test(html);
+  const aliasNoindexOk = (path.startsWith('/legal/') || path === '/about.html' || path === '/contact.html') && /name="robots" content="noindex, follow"/.test(html) && /<link rel="canonical"/.test(html);
   const draft = /Draft for owner and legal review|OWNER TO SUPPLY|OWNER TO CONFIRM|LEGAL REVIEW REQUIRED/i.test(html) || (/name="robots" content="noindex/i.test(html) && !aliasNoindexOk);
   if (final) check(`${path}: no draft banner / placeholder / noindex (final)`, !draft);
   else check(`${path}: draft marker present (release candidate must stay marked)`, draft);

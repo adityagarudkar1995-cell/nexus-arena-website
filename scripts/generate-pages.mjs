@@ -102,7 +102,7 @@ ${mainInner}
     <nav aria-label="Legal and company pages" class="legal-footer-grid">
       ${footerNav()}
     </nav>
-    <p class="legal-footer-support">Support: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a> &middot; <a href="tel:${BUSINESS.phoneTel}">${BUSINESS.phoneDisplay}</a></p>
+    <p class="legal-footer-support">Support: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p>
     <p>${BUSINESS.enterprise} &middot; Udyam Reg. No. ${BUSINESS.udyam} &middot; ${BUSINESS.location}</p>
     <p>&copy; 2026 NEXUS ARENA. Independent platform &mdash; not affiliated with Garena or the publisher of Free Fire.</p>
   </footer>

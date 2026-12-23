@@ -1,4 +1,4 @@
-import { SUPPORT_EMAIL, SITE, owner, legal, proposed, NON_AFFILIATION, BUSINESS } from './site-config.mjs';
+import { SUPPORT_EMAIL, SITE, NON_AFFILIATION, BUSINESS, APP } from './site-config.mjs';
 
 // NC70-MP (21 Dec 2026): this file holds the INTERIM public content only (the service as it really is:
 // no payment is accepted). The conditional financial terms that would apply to any future paid entry,
@@ -6,14 +6,14 @@ import { SUPPORT_EMAIL, SITE, owner, legal, proposed, NON_AFFILIATION, BUSINESS 
 // in 04_DOCUMENTATION\CASHFREE_MERCHANT_PREPARATION_NC70\09_REFUND_AND_REMATCH_POLICY_DRAFT.md and
 // 08_PRODUCT_AND_PAYMENT_DISCLOSURE.md. They may be published only after regulatory eligibility is
 // established and owner + counsel approve them.
-
-const grievanceContact = proposed(
-  'grievance contact; or appoint and name a Grievance Officer',
-  `No separate Grievance Officer has been appointed. Complaints are handled by the proprietor of ${BUSINESS.enterprise} through ${`<a href="mailto:${SUPPORT_EMAIL}" class="contact-link">${SUPPORT_EMAIL}</a>`}.`
-);
+//
+// NC81 (23 Dec 2026): the 20 OWNER/LEGAL markers were replaced with conservative statements of fact chosen
+// under the owner's written authorisation. Nothing here is legal advice or a counsel approval. The open legal
+// questions are listed in 04_DOCUMENTATION\\CASHFREE_NC81_SUBMISSION_HANDOFF\\01_OWNER_EDITORIAL_CHOICES_APPLIED.md.
 
 const mail = `<a href="mailto:${SUPPORT_EMAIL}" class="contact-link">${SUPPORT_EMAIL}</a>`;
-const tel = `<a href="tel:${BUSINESS.phoneTel}" class="contact-link">${BUSINESS.phoneDisplay}</a>`;
+const grievanceContact = `Complaints are received at the ${BUSINESS.enterprise} support mailbox, ${mail}. No separate Grievance Officer has been appointed. If one is appointed, the name and contact details will be published on this website.`;
+const suspensionAndWallet = `A suspension does not by itself change the wallet records shown in the app. Deposits and withdrawals are not currently available. If paid features are ever offered, the treatment of wallet balances on suspended accounts will be published on this website first.`;
 const link = (slug, text) => `<a href="/${slug}/" class="contact-link">${text}</a>`;
 
 const sec = (title, inner) => `
@@ -30,7 +30,7 @@ const box = (title, inner, kind = 'disclosure-box') => `
 
 const registrationStatus = box(
   'Tournament joining is not currently available',
-  `<p><strong>Current published service:</strong> players can sign in, complete a profile and browse Free Fire tournament listings. The production backend does not currently expose a working tournament-registration endpoint, including free-entry joins, so in-app match room access that depends on joining is also unavailable. Registration and room-conduct instructions describe intended operation after a separately verified release, not an active service.</p>`,
+  `<p><strong>Current service:</strong> you can sign in, complete a profile and browse Free Fire tournament listings. Joining a tournament, including one with free entry, is not switched on in the live service yet. Match-room access depends on joining, so it is not available either. The registration and room instructions on this website describe how tournaments are meant to work once joining is switched on.</p>`,
   'warning-box'
 );
 
@@ -47,40 +47,37 @@ export const PAGES = [
     aliases: ['about.html'],
     title: 'About Nexus Arena',
     badge: 'About Us',
-    description: 'About Nexus Arena: an independent Free Fire esports tournament platform and Android app for players in India.',
+    description: 'About Nexus Arena: an independent Free Fire community tournament platform and Android app for players in India.',
     body: [
       sec('1. Who we are', `
-        <p>Nexus Arena is an esports tournament platform and Android app for <strong>Free Fire</strong> players in India. Players can sign in with Google, complete a profile and browse Solo, Duo and Squad tournament listings. Tournament joining and the related room-access journey are not currently available through the production service.</p>
+        <p>Nexus Arena is a community tournament platform and Android app for <strong>Free Fire</strong> players in India. Players can sign in with Google, complete a profile and browse Solo, Duo and Squad tournament listings. Joining a tournament is not available yet.</p>
         <p>${NON_AFFILIATION}</p>`),
       sec('2. What the app offers', `
         <ul>
-          <li><strong>Tournament listings:</strong> Solo, Duo and Squad formats are listed in the app; schedules and availability vary.</li>
-          <li><strong>Profile:</strong> players provide a Free Fire UID and in-game name. A future Duo or Squad registration would require a team leader (IGL), team name and roster details; joining is not active.</li>
-          <li><strong>Match rooms:</strong> the app has a room-details screen, but access relies on a completed tournament registration and is not presently reachable through production joining.</li>
+          <li><strong>Tournament listings:</strong> Solo, Duo and Squad formats are listed in the app. Listings depend on what has been scheduled, so at times no upcoming tournament may be shown.</li>
+          <li><strong>Profile:</strong> players provide their name, phone number, Free Fire UID and in-game name. A Duo or Squad registration would also need a team leader (IGL), a team name and roster details; joining is not active.</li>
+          <li><strong>Match rooms:</strong> the app has a room-details screen, but it only opens for players who have joined a tournament, and joining is not available yet.</li>
           <li><strong>Results and history:</strong> the app has screens for match results and your activity history; they depend on tournament participation, which is not currently available.</li>
           <li><strong>Wallet area:</strong> the app contains a wallet area showing a balance and transaction history.</li>
         </ul>
         ${registrationStatus}
         ${financialStatus}`),
       sec('3. Eligibility', `
-        <p>Nexus Arena is intended only for people aged 18 or over. Age is currently confirmed by self-declaration. Additional location-based eligibility conditions may apply: ${legal('state-wise eligibility statement')}.</p>`),
+        <p>Nexus Arena is intended only for people aged 18 or over. Age is currently confirmed by self-declaration. The app does not check your location, and no state-by-state eligibility list has been published. Do not use the service where the law that applies to you does not allow it.</p>`),
       sec('4. Business details', `
-        <p>Nexus Arena is independently operated. The following details identify the operator of this website and are published only where confirmed by the owner.</p>
+        <p>Nexus Arena is independently operated. The following details identify the operator of this website and app.</p>
         <ul>
           <li><strong>Enterprise name:</strong> ${BUSINESS.enterprise}</li>
           <li><strong>Udyam registration number:</strong> ${BUSINESS.udyam} (registered ${BUSINESS.udyamRegistered})</li>
           <li><strong>Enterprise classification:</strong> ${BUSINESS.classification}</li>
           <li><strong>Activity recorded on the Udyam registration:</strong> ${BUSINESS.activity}</li>
-          <li><strong>Service actually provided:</strong> organising and listing Free Fire esports tournaments through the Nexus Arena app and this website (see section 2 for what is currently available)</li>
-          <li><strong>Proprietor:</strong> ${BUSINESS.proprietor}, trading as ${BUSINESS.enterprise}</li>
-          <li><strong>Constitution:</strong> ${BUSINESS.constitution}</li>
+          <li><strong>Service actually provided:</strong> listing and organising Free Fire community tournaments through the Nexus Arena app and this website (see section 2 for what is currently available)</li>
+          <li><strong>Type of business:</strong> ${BUSINESS.constitution}</li>
           <li><strong>Business location:</strong> ${BUSINESS.location}</li>
-          <li><strong>GST registration:</strong> ${BUSINESS.gst}</li>
           <li><strong>Support email:</strong> ${mail}</li>
-          <li><strong>Support telephone:</strong> ${tel}</li>
           <li><strong>Website:</strong> <a href="${SITE}/" class="contact-link">${SITE}/</a></li>
         </ul>
-        <p>Udyam registration identifies the enterprise as a micro enterprise under the Government of India's MSME framework. It is not a licence, approval or endorsement of any gaming, esports or payment activity, and Nexus Arena does not present it as one.</p>`),
+        <p>Udyam registration identifies the enterprise as a micro enterprise under the Government of India's MSME framework. It is not a licence, approval or endorsement of any gaming, tournament or payment activity, and Nexus Arena does not present it as one.</p>`),
       sec('5. Contact', `
         <p>See the ${link('contact', 'Contact Us')} page. Complaints are handled under the ${link('grievance-redressal', 'Grievance and Dispute Resolution')} page.</p>`),
     ].join('\n'),
@@ -96,13 +93,15 @@ export const PAGES = [
       sec('1. Support', `
         <ul>
           <li><strong>Email:</strong> ${mail}</li>
-          <li><strong>Telephone:</strong> ${tel}</li>
-          <li><strong>Business location:</strong> NEXUS ARENA, ${BUSINESS.location}</li>
-          <li><strong>Support hours:</strong> ${proposed('support hours', 'Support is handled by email. No fixed support hours are currently offered.')}</li>
+          <li><strong>Business:</strong> ${BUSINESS.enterprise}, ${BUSINESS.location}</li>
+          <li><strong>Support hours:</strong> support is by email only. No fixed support hours are offered.</li>
         </ul>
-        <p>No fixed reply time is currently promised. Please include your registered Google email address and your Free Fire UID so we can find your account. Never send passwords, OTPs, or card or bank details.</p>`),
+        <p>This mailbox is the official support address of ${BUSINESS.enterprise}, although its name begins with "booyahbattle". Please rely only on the address shown on this website and in the app.</p>
+        <p>No fixed reply time is promised. Please include your registered Google email address and your Free Fire UID so we can find your account. Never send passwords, OTPs, or card or bank details.</p>`),
       sec('2. Choose the right page', `
         <ul>
+          <li>Common questions: ${link('support', 'Support and FAQ')}.</li>
+          <li>Installing or updating the app: ${link('download', 'Download the App')}.</li>
           <li>Complaint about a match, account action or wallet entry: ${link('grievance-redressal', 'Grievance and Dispute Resolution')}.</li>
           <li>Delete your account or personal data: ${link('account-data-deletion', 'Account and Data Deletion')}.</li>
           <li>Privacy questions: ${link('privacy-policy', 'Privacy Policy')}.</li>
@@ -121,16 +120,17 @@ export const PAGES = [
     description: 'Nexus Arena Privacy Policy: what personal data the app collects, how Google Sign-In data is used, and how to request deletion.',
     body: [
       sec('1. Introduction', `
-        <p>This Privacy Policy explains how Nexus Arena ("we", "us") handles personal information when you use <a href="${SITE}/" class="contact-link">${SITE}/</a> and the Nexus Arena Android app. The service is operated by ${BUSINESS.enterprise}, ${BUSINESS.location}. Further operator details are on the ${link('about', 'About Us')} page.</p>`),
+        <p>This Privacy Policy explains how Nexus Arena ("we", "us") handles personal information when you use <a href="${SITE}/" class="contact-link">${SITE}/</a> and the Nexus Arena Android app.</p>
+        <p>The service is operated by ${BUSINESS.enterprise}, ${BUSINESS.location}. Further operator details are on the ${link('about', 'About Us')} page.</p>`),
       sec('2. Google Sign-In', `
         ${box('Google data we receive', `<p>When you sign in with Google we receive your email address, name and profile picture URL, where Google provides them. We use them only to create and secure your Nexus Arena account and to prevent duplicate or fraudulent accounts. The app asks Google for the <em>email</em> scope and the standard sign-in identity token. We do not request access to Gmail, Drive, Contacts, Calendar or location data, and we do not sell Google user data or use it for advertising.</p>`)}`),
       sec('3. Information we collect', `
         <ul>
           <li><strong>Account and profile:</strong> Google account details (above), full name, in-game name, Free Fire UID and phone number (all required to complete the profile), and an optional contact email entered during profile setup.</li>
           <li><strong>Age confirmation:</strong> a self-declaration that you are at least 18.</li>
-          <li><strong>Tournament data:</strong> registrations, team names and roster details for Duo and Squad entries, room-join records, results and rankings.</li>
-          <li><strong>Wallet and transaction records:</strong> the wallet ledger and any payment or withdrawal references recorded in the app. Payment features are not confirmed as available (see ${link('payment-information', 'Payment Information')}). We do not store full card details.</li>
-          <li><strong>Technical data:</strong> device and app version information, IP address, and security and crash logs.</li>
+          <li><strong>Tournament data:</strong> once joining is available, registrations, team names and roster details for Duo and Squad entries, room-join records, results and rankings.</li>
+          <li><strong>Wallet and transaction records:</strong> the wallet ledger and any payment or withdrawal references recorded in the app. Payment features are not available (see ${link('payment-information', 'Payment Information')}). We do not collect or store card details.</li>
+          <li><strong>Technical data:</strong> your IP address and request details, recorded in the server and security logs of the services that host our app backend and website. We do not use a crash-reporting, analytics or advertising service in the app.</li>
           <li><strong>In-app notifications:</strong> notices about your matches, rooms and account, stored so they can be shown in the app.</li>
           <li><strong>Support communications:</strong> messages you send us.</li>
         </ul>`),
@@ -145,14 +145,16 @@ export const PAGES = [
       sec('5. Service providers', `
         <ul>
           <li><strong>Supabase:</strong> database hosting, authentication tokens and backend services.</li>
+          <li><strong>Hostinger:</strong> hosting of this website and of the app download.</li>
           <li><strong>Google:</strong> sign-in (Google Identity Services).</li>
           <li><strong>Payment and payout providers:</strong> none is currently engaged, because Nexus Arena does not accept payments or make payouts. Any provider will be named on this page before a paid feature is offered.</li>
         </ul>
+        <p>App version 1.0.6 and earlier still contain a payment component made by another company, left over from an earlier design. It cannot start a payment, because our servers have no deposit function. It may contact that company's servers when the wallet screen is opened.</p>
         <p>We do not sell personal information. We may disclose information where required by law or to protect against fraud.</p>`),
       sec('6. Security and retention', `
-        <p>Data is transmitted over HTTPS and stored in access-controlled cloud databases. No security measure is absolute, and we make no claim of certification or guaranteed security. We keep information while your account is active and afterwards for as long as needed for accounting, legal, fraud-prevention and dispute purposes. Specific retention periods: ${legal('retention schedule')}.</p>`),
+        <p>Data is transmitted over HTTPS and stored in access-controlled cloud databases. No security measure is absolute, and we make no claim of certification or guaranteed security. We keep account information while your account is active. No fixed retention schedule has been set, and account information is not deleted automatically. After a verified deletion request we delete or anonymise your personal details, except records that are still needed for a legal obligation, accounting, fraud prevention or an open dispute.</p>`),
       sec('7. Your choices and rights', `
-        <p>You may ask us to access, correct or delete the personal information we hold about you, and to withdraw consent where processing is based on consent, by emailing ${mail}. You may also use the ${link('grievance-redressal', 'grievance process')}. Statutory rights and consent wording under applicable Indian data-protection law: ${legal('DPDP Act review')}.</p>`),
+        <p>You may ask us to access, correct or delete the personal information we hold about you, and to withdraw consent where processing is based on consent, by emailing ${mail}. You may also use the ${link('grievance-redressal', 'grievance process')}. If the data-protection law that applies to you gives you further rights, you can use them by writing to the same address. This policy does not limit those rights.</p>`),
       sec('8. Account and data deletion', `
         <p>To request deletion, follow the steps on the ${link('account-data-deletion', 'Account and Data Deletion')} page. Some records may be retained where the law or a legitimate dispute or fraud investigation requires it.</p>`),
       sec('9. Children', `
@@ -162,7 +164,8 @@ export const PAGES = [
       sec('11. Changes', `
         <p>We may update this policy. The "Last Updated" date above shows the latest revision.</p>`),
       sec('12. Contact', `
-        <p>${mail} &middot; ${tel} &middot; ${BUSINESS.enterprise}, ${BUSINESS.location}<br>Grievance contact: ${grievanceContact}</p>`),
+        <p>${mail} &middot; ${BUSINESS.enterprise}, ${BUSINESS.location}</p>
+        <p>${grievanceContact}</p>`),
     ].join('\n'),
   },
 
@@ -174,11 +177,12 @@ export const PAGES = [
     description: 'Nexus Arena Terms and Conditions: eligibility, accounts, tournament participation, fair play, wallet and liability.',
     body: [
       sec('1. Acceptance', `
-        <p>These Terms govern your use of <a href="${SITE}/" class="contact-link">${SITE}/</a> and the Nexus Arena Android app, operated by ${BUSINESS.enterprise}, an independently operated micro enterprise registered under Udyam (${BUSINESS.udyam}), at ${BUSINESS.location}. Registration as a micro enterprise is not a gaming licence or regulatory approval. By using Nexus Arena you agree to these Terms and the ${link('privacy-policy', 'Privacy Policy')}. If you do not agree, do not use the platform.</p>`),
+        <p>These Terms govern your use of <a href="${SITE}/" class="contact-link">${SITE}/</a> and the Nexus Arena Android app.</p>
+        <p>Both are operated by ${BUSINESS.enterprise}, an independently operated micro enterprise registered under Udyam (${BUSINESS.udyam}), at ${BUSINESS.location}. Registration as a micro enterprise is not a gaming licence or regulatory approval. By using Nexus Arena you agree to these Terms and the ${link('privacy-policy', 'Privacy Policy')}. If you do not agree, do not use the platform.</p>`),
       sec('2. Eligibility', `
         <ul>
           <li>You must be at least 18 years old and able to enter a binding contract.</li>
-          <li>You must follow the laws that apply to you. Location-based restrictions: ${legal('states or territories where participation is restricted')}.</li>
+          <li>You must follow the laws that apply to you, and you must not take part where the law of your location does not allow it. No state-by-state list has been published.</li>
           <li>We may refuse or end access where eligibility cannot be satisfied.</li>
         </ul>`),
       sec('3. Accounts', `
@@ -197,16 +201,16 @@ export const PAGES = [
           <li>Final prizes, where offered, depend on valid registered players.</li>
         </ul>`),
       sec('5. Fair play and suspension', `
-        <p>Cheating, emulator use where prohibited, multiple accounts, collusion, exploiting bugs and false result claims are prohibited. Consequences range from match invalidation to disqualification and account suspension. See ${link('fair-play-policy', 'Fair Play and Anti-Cheat Policy')} and ${link('account-suspension-policy', 'Account Suspension and Ban Policy')}. Any handling of wallet balances on a suspension: ${legal('treatment of balances on suspension')}.</p>`),
+        <p>Cheating, emulator use where prohibited, multiple accounts, collusion, exploiting bugs and false result claims are prohibited. Consequences range from match invalidation to disqualification and account suspension. See ${link('fair-play-policy', 'Fair Play and Anti-Cheat Policy')} and ${link('account-suspension-policy', 'Account Suspension and Ban Policy')}. ${suspensionAndWallet}</p>`),
       sec('6. Wallet, payments and withdrawals', `
         ${financialStatus}
         <p>The app records wallet balances and transactions. See ${link('payment-information', 'Payment Information')}, ${link('withdrawals-and-availability', 'Withdrawals and Financial Availability')} and ${link('refund-cancellation-policy', 'Refund and Cancellation Policy')}. Because no paid feature is offered, these Terms set no price, fee, prize, tax or refund term for one. Any such terms will be published before a paid feature is offered.</p>`),
       sec('7. Intellectual property and non-affiliation', `
         <p>The Nexus Arena name, logo, website and app are owned by the operator. ${NON_AFFILIATION}</p>`),
       sec('8. Availability and liability', `
-        <p>The platform is provided "as is" and "as available". We do not guarantee uninterrupted service. We are not responsible for game-server outages or maintenance by the game publisher. To the extent permitted by law we are not liable for indirect or consequential loss. Any financial limit of liability: ${legal('limitation of liability clause')}. Nothing in these Terms limits liability that cannot be limited by law.</p>`),
-      sec('9. Disputes and governing law', `
-        <p>Raise complaints through ${link('grievance-redressal', 'Grievance and Dispute Resolution')}. Governing law and jurisdiction: ${legal('governing law, courts and dispute forum')}.</p>`),
+        <p>The platform is provided "as is" and "as available". We do not guarantee uninterrupted service. We are not responsible for game-server outages or maintenance by the game publisher. To the extent permitted by law we are not liable for indirect or consequential loss. Nothing in these Terms limits liability that cannot be limited by law.</p>`),
+      sec('9. Disputes', `
+        <p>Raise complaints through ${link('grievance-redressal', 'Grievance and Dispute Resolution')}. These Terms do not name a particular court or other forum. They do not limit any right you have under the law that applies to you, including any right to approach a court or authority that has jurisdiction.</p>`),
       sec('10. Changes', `
         <p>We may revise these Terms. The updated date appears at the top of this page. Continued use after changes means you accept them.</p>`),
       sec('11. Contact', `<p>${mail}</p>`),
@@ -289,7 +293,7 @@ export const PAGES = [
       sec('2. Review', `
         <p>Nexus Arena staff investigate reports and signs of cheating or hacking, and may review match information, results and account activity. The players concerned may be asked for an explanation or evidence. If cheating or hacking is confirmed, the affected match may be invalidated and replayed (a rematch), and the consequences below may apply. Using a hacked or modified game client also breaches the game publisher's own rules and can lead to action by the publisher.</p>`),
       sec('3. Consequences', `
-        <p>Depending on severity: warning, removal from a match, disqualification, or suspension or permanent ban of the account. See ${link('account-suspension-policy', 'Account Suspension and Ban Policy')}. Any financial consequence for suspended accounts: ${legal('treatment of any wallet balance on a ban')}.</p>`),
+        <p>Depending on severity: warning, removal from a match, disqualification, or suspension or permanent ban of the account. See ${link('account-suspension-policy', 'Account Suspension and Ban Policy')}. ${suspensionAndWallet}</p>`),
       sec('4. Corrections', `
         <p>If a published result is later found to be incorrect, staff may correct it and record the reason.</p>`),
       sec('5. Reporting', `
@@ -314,8 +318,9 @@ export const PAGES = [
         </ul>`),
       sec('3. Taking a break', `
         <p>The app has no self-exclusion setting. To ask us to suspend your account temporarily or permanently, email ${mail} from your registered address.</p>`),
-      sec('4. Legal classification', `
-        <p>How Nexus Arena tournaments are classified under Indian law, including under the Promotion and Regulation of Online Gaming Act, 2025 (in force since 1 May 2026), and any related statement: ${legal('skill/chance and online-gaming law position')}. No such statement is made on this page until it is approved.</p>`),
+      sec('4. Legal position', `
+        <p>Nexus Arena currently offers no paid entry, no deposits, no withdrawals and no cash prizes. No gaming licence, registration or government determination is on record for Nexus Arena. This page does not claim any classification of its tournaments under Indian law, including under the Promotion and Regulation of Online Gaming Act, 2025.</p>
+        <p>Paid participation is proposed but not active. It would be offered only if it is confirmed to be lawful, and this page would be updated first.</p>`),
     ].join('\n'),
   },
 
@@ -327,15 +332,15 @@ export const PAGES = [
     description: 'How to ask Nexus Arena to delete your account and personal data.',
     body: [
       sec('1. How to request', `
-        <p>The app has no in-app delete button yet. To request deletion, email ${mail} from the Google email address registered with your account, with the subject <strong>Account &amp; Data Deletion Request</strong>. We may ask you to confirm your identity, for example by replying from the registered address and confirming your Free Fire UID. You may also call ${tel} for help with the request; send identifying details by email only.</p>`),
+        <p>The app has no in-app delete button yet. To request deletion, email ${mail} from the Google email address registered with your account, with the subject <strong>Nexus Arena account deletion request</strong>. We may ask you to confirm your identity, for example by replying from the registered address and confirming your Free Fire UID. Do not send identity documents, passwords or OTPs.</p>`),
       sec('2. What happens', `
         <ul>
           <li>We review the request and, where there is no reason to keep them, delete or anonymise your profile and personal details. Receiving a request does not mean deletion is complete.</li>
-          <li>Some transaction, wallet and audit records may be kept where the law, accounting, fraud prevention or an open dispute requires it. Retention periods: ${legal('retention schedule')}.</li>
+          <li>Some transaction, wallet and audit records may be kept where the law, accounting, fraud prevention or an open dispute requires it. They are kept only for as long as that reason applies. No fixed retention period has been set.</li>
           <li>If your account shows a wallet balance, contact us first so it can be handled. Funds cannot be moved out by the deletion itself, and withdrawals are not currently available (see ${link('withdrawals-and-availability', 'Withdrawals and Financial Availability')}).</li>
         </ul>`),
       sec('3. Timing', `
-        <p>We handle requests manually. We will confirm receipt and process your request as promptly as reasonably possible. Committed completion time: ${owner('deletion turnaround you can honor; none is promised until supplied')}.</p>`),
+        <p>We handle requests manually, after checking that the request comes from the account holder, and we reply by email. No fixed completion time is promised.</p>`),
       sec('4. Complaints', `
         <p>If you are unhappy with how a request was handled, use ${link('grievance-redressal', 'Grievance and Dispute Resolution')}.</p>`),
     ].join('\n'),
@@ -351,17 +356,17 @@ export const PAGES = [
       sec('1. What you can raise', `
         <p>Account issues, tournament disputes, match results, technical problems, privacy concerns, policy violations (including suspected cheating), disputes about historical wallet or transaction records, or any other part of Nexus Arena.</p>`),
       sec('2. How to raise it', `
-        <p>Email ${mail} (telephone ${tel}; email is preferred so that there is a written record). Include your registered Google email, Free Fire UID, the match ID or transaction reference, the date, and screenshots if you have them.</p>`),
+        <p>Email ${mail}, so that there is a written record. Include your registered Google email, Free Fire UID, the match ID or transaction reference, the date, and screenshots if you have them.</p>`),
       sec('3. Grievance contact', `
-        <p>${grievanceContact} The support mailbox is not presented as a formally appointed statutory officer. Whether applicable law requires a designated officer, address or acknowledgement timeline: ${legal('statutory grievance-officer requirement')}.</p>`),
+        <p>${grievanceContact} The support mailbox is not presented as a formally appointed statutory officer.</p>`),
       sec('4. How we handle it', `
         <ul>
-          <li>Acknowledgement of your complaint: ${owner('acknowledgement time, if any')}.</li>
-          <li>Review by staff who were not involved in the original decision where practicable.</li>
-          <li>A written reply stating the outcome and reasons. Target resolution time: ${owner('resolution time, if any')}.</li>
+          <li><strong>Acknowledgement:</strong> we acknowledge complaints by email. No fixed acknowledgement time is promised.</li>
+          <li><strong>Review:</strong> we look at the details you sent together with our own records, and may ask you for more information.</li>
+          <li><strong>Outcome:</strong> we reply by email with the outcome. No fixed resolution time is promised.</li>
         </ul>`),
       sec('5. Escalation and law', `
-        <p>If you are not satisfied, you may reply asking for a second review. Further remedies, forum and governing law: ${legal('dispute forum and governing law')}.</p>`),
+        <p>If you are not satisfied, you may reply and ask us to look at the matter again. Nothing on this page limits any right you have to approach a court, regulator or other authority that has jurisdiction.</p>`),
     ].join('\n'),
   },
 
@@ -373,10 +378,11 @@ export const PAGES = [
     description: 'Current status of payments, wallet and prizes on Nexus Arena, and what will be disclosed before they are offered.',
     body: [
       sec('1. Current status', `
+        <p><strong>Current price: ₹0.</strong> Nexus Arena charges nothing for downloading the app, creating an account or browsing tournament listings. Your mobile operator may charge for data.</p>
         ${financialStatus}
         <p>Nexus Arena has not published approved terms for charging entry fees, accepting wallet deposits or paying cash prizes. Whether any paid feature may lawfully be offered also depends on how it is classified under the Promotion and Regulation of Online Gaming Act, 2025, which has not been determined. This page is a disclosure of that position, not an offer.</p>`),
       sec('2. The in-app wallet', `
-        <p>The app has a wallet area with a balance and a transaction history. Each movement is recorded as a separate entry. Whether a particular function in your installed app version is available depends on server-side settings that this page does not confirm.</p>`),
+        <p>The app has a wallet area with a balance and a transaction history. Each movement is recorded as a separate entry. No deposit or withdrawal can be completed in any app version, because our servers do not offer those functions. App version 1.0.6 and earlier still contain a third-party payment component from an earlier design; it cannot start a payment.</p>`),
       sec('3. What will be disclosed before paid features are offered', `
         <p>No payment or payout provider is currently engaged, and no price, fee or prize is offered. Before any paid feature is offered, this page will state:</p>
         <ul>
@@ -399,7 +405,7 @@ export const PAGES = [
     description: 'Current availability of withdrawals on Nexus Arena and what will be disclosed before they are offered.',
     body: [
       sec('1. Current availability', `
-        ${box('Withdrawals are not available', `<p>In the current Android app (version 1.0.6) the withdrawal function is switched off. Nexus Arena does not offer withdrawals, payouts or instant payouts at present, and nothing on this website promises them or any processing time.</p>`, 'warning-box')}
+        ${box('Withdrawals are not available', `<p>Withdrawals are currently not available in the Android application. Nexus Arena does not offer withdrawals, payouts or instant payouts at present, and nothing on this website promises them or any processing time.</p>`, 'warning-box')}
         ${financialStatus}`),
       sec('2. Wallet balance', `
         <p>A wallet balance shown in the app is a record of ledger entries. It should not be taken to mean that the amount can be withdrawn, now or in future.</p>`),
@@ -427,7 +433,7 @@ export const PAGES = [
       sec('1. Reasons', `
         <p>We may suspend or ban an account for breaches of the ${link('terms-of-service', 'Terms and Conditions')} or the ${link('fair-play-policy', 'Fair Play and Anti-Cheat Policy')}, including cheating, multiple accounts, collusion, false information or fraudulent activity. A staff member decides, and a reason is recorded.</p>`),
       sec('2. Effect', `
-        <p>A suspended account may be blocked from using the app, joining tournaments and wallet functions. Handling of any wallet balance: ${legal('treatment of balances')}.</p>`),
+        <p>A suspended account may be blocked from using the app, joining tournaments and wallet functions. ${suspensionAndWallet}</p>`),
       sec('3. Review', `
         <p>The app has no appeal screen. To ask for a review, email ${mail} or use the ${link('grievance-redressal', 'grievance process')}. Include your registered email and Free Fire UID. A fixed review time is not promised.</p>`),
     ].join('\n'),
@@ -449,7 +455,8 @@ export const PAGES = [
         <ul>
           <li><strong>Account:</strong> created immediately when you sign in with Google.</li>
           <li><strong>Profile:</strong> saved in the app when you complete the profile form.</li>
-          <li><strong>Tournament listings:</strong> shown in the app; schedules and availability vary.</li>
+          <li><strong>Tournament listings:</strong> shown in the app. Listings depend on what has been scheduled, so at times no upcoming tournament may be shown.</li>
+          <li><strong>Price:</strong> ₹0. No charge is made for any of these.</li>
           <li><strong>Notifications and support:</strong> in-app notices about your account, and support by email at ${mail}.</li>
         </ul>
         ${financialStatus}`),
@@ -464,11 +471,85 @@ export const PAGES = [
         <p>If a tournament is cancelled, rescheduled or replayed, the ${link('refund-cancellation-policy', 'Refund and Cancellation Policy')} explains what happens. Delivery of anything you have not received can be raised through ${link('grievance-redressal', 'Grievance and Dispute Resolution')}.</p>`),
     ].join('\n'),
   },
+
+  {
+    // NC81: common questions. Every answer restates a fact from another page; nothing new is promised here.
+    slug: 'support',
+    aliases: [],
+    title: 'Support and FAQ',
+    badge: 'Support',
+    description: 'Answers to common questions about Nexus Arena: joining, payments, accounts, app installation and how to contact support.',
+    body: [
+      sec('1. Get help', `
+        <p>Email ${mail}. Include your registered Google email address, your Free Fire UID and a short description of the problem. Support is by email only; no fixed support hours or reply time are promised. Never send passwords, OTPs, or card or bank details.</p>`),
+      sec('2. Tournaments', `
+        <h3>Can I join a tournament now?</h3>
+        <p>Not yet. You can browse listings, but joining is not switched on in the live service, including for tournaments with free entry.</p>
+        <h3>Why is the tournament list empty?</h3>
+        <p>The list shows what has been scheduled. When nothing is scheduled, it is empty.</p>
+        <h3>Which game and formats are listed?</h3>
+        <p>Free Fire, in Solo, Duo and Squad formats. See the ${link('tournament-rules', 'Tournament Rules')}.</p>
+        <h3>Is Nexus Arena connected with Garena?</h3>
+        <p>No. ${NON_AFFILIATION}</p>`),
+      sec('3. Payments and wallet', `
+        <h3>What does it cost?</h3>
+        <p>₹0. Nexus Arena does not currently accept any payment.</p>
+        <h3>Can I add money, win cash or withdraw?</h3>
+        <p>No. Deposits, paid entry, cash prizes and withdrawals are not available. See ${link('payment-information', 'Payment Information')} and ${link('withdrawals-and-availability', 'Withdrawals and Financial Availability')}.</p>
+        <h3>Someone asked me to pay for a Nexus Arena tournament. What should I do?</h3>
+        <p>Do not pay. Email ${mail} with the details. If you have already paid, see the ${link('refund-cancellation-policy', 'Refund and Cancellation Policy')}.</p>`),
+      sec('4. Account', `
+        <h3>Who can use the app?</h3>
+        <p>People aged 18 or over, with a Google account.</p>
+        <h3>I saved the wrong Free Fire UID. Can I change it?</h3>
+        <p>The UID cannot be changed in the app after it is saved. Email ${mail} from your registered address and ask for a correction.</p>
+        <h3>How do I delete my account?</h3>
+        <p>By email. The steps are on the ${link('account-data-deletion', 'Account and Data Deletion')} page.</p>
+        <h3>My account is suspended. What can I do?</h3>
+        <p>You can ask for a review. See the ${link('account-suspension-policy', 'Account Suspension and Ban Policy')}.</p>`),
+      sec('5. Complaints', `
+        <p>To raise a complaint or dispute, follow ${link('grievance-redressal', 'Grievance and Dispute Resolution')}.</p>`),
+    ].join('\n'),
+  },
+
+  {
+    // NC81: describes the APK that is really on the website. All values come from APP in site-config.mjs.
+    slug: 'download',
+    aliases: [],
+    title: 'Download the App',
+    badge: 'Android App',
+    description: 'Download the Nexus Arena Android app: current version, file details, requirements and installation steps.',
+    body: [
+      sec('1. Current version', `
+        <p><a href="${APP.url}" download="nexus-arena.apk" class="contact-link"><strong>Download Nexus Arena ${APP.version} for Android</strong></a></p>
+        <ul>
+          <li><strong>Version:</strong> ${APP.version} (build ${APP.code})</li>
+          <li><strong>File size:</strong> ${APP.sizeMb} MB</li>
+          <li><strong>Requires:</strong> Android ${APP.minAndroid} or later, an internet connection and a Google account</li>
+          <li><strong>Price:</strong> ₹0</li>
+          <li><strong>Package name:</strong> ${APP.packageName}</li>
+          <li><strong>SHA-256 of the file:</strong> ${APP.sha256}</li>
+        </ul>
+        ${registrationStatus}
+        ${financialStatus}`),
+      sec('2. How to install', `
+        <ol>
+          <li>Open this page on your Android phone and tap the download link.</li>
+          <li>Open the downloaded file. Android may ask you to allow your browser to install apps; you can switch this off again afterwards.</li>
+          <li>Tap Install, open the app and sign in with Google.</li>
+        </ol>
+        <p>The app is distributed from this website only. It is not listed on Google Play. Do not install a copy from any other source.</p>`),
+      sec('3. Updates', `
+        <p>The app checks this website for a newer version and can download it. Android asks you to confirm before an update is installed.</p>`),
+      sec('4. Before you install', `
+        <p>The app is only for people aged 18 or over. Read the ${link('privacy-policy', 'Privacy Policy')} and the ${link('terms-of-service', 'Terms and Conditions')}. If the installation does not work, see ${link('support', 'Support and FAQ')}.</p>`),
+    ].join('\n'),
+  },
 ];
 
 // Pages shown in footer / hub, in display order.
 export const FOOTER_GROUPS = [
-  ['Company', ['about', 'contact', 'service-delivery']],
+  ['Company', ['about', 'contact', 'support', 'download', 'service-delivery']],
   ['Policies', ['privacy-policy', 'terms-of-service', 'refund-cancellation-policy', 'account-data-deletion', 'grievance-redressal']],
   ['Play', ['tournament-rules', 'fair-play-policy', 'responsible-participation', 'account-suspension-policy']],
   ['Money', ['payment-information', 'withdrawals-and-availability']],

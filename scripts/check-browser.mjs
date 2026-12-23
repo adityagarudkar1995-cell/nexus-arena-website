@@ -50,9 +50,11 @@ try {
 const chromePath = process.env.CHROME_PATH || ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome'].find((p) => existsSync(p));
 
 const EXACT_13 = ['/legal/privacy-policy.html', '/legal/terms-and-conditions.html', '/legal/refund-cancellation-policy.html', '/tournament-rules/', '/legal/withdrawal-payout-policy.html', '/legal/responsible-gaming.html', '/legal/fair-play-anti-fraud.html', '/legal/grievance-redressal.html', '/legal/payment-disclosures.html', '/legal/account-suspension-policy.html', '/legal/account-data-deletion.html', '/about.html', '/contact.html'];
-const CANONICAL = ['/', '/about/', '/contact/', '/privacy-policy/', '/terms-of-service/', '/refund-cancellation-policy/', '/tournament-rules/', '/fair-play-policy/', '/responsible-participation/', '/account-data-deletion/', '/grievance-redressal/', '/payment-information/', '/withdrawals-and-availability/', '/account-suspension-policy/', '/service-delivery/'];
+const CANONICAL = ['/', '/about/', '/contact/', '/privacy-policy/', '/terms-of-service/', '/refund-cancellation-policy/', '/tournament-rules/', '/fair-play-policy/', '/responsible-participation/', '/account-data-deletion/', '/grievance-redressal/', '/payment-information/', '/withdrawals-and-availability/', '/account-suspension-policy/', '/service-delivery/', '/support/', '/download/'];
 // --widths a,b limits the overflow and axe sections to those widths (for parallel shards). Default: all of them.
 const shard = val('--widths', null)?.split(',').map(Number);
+// --hosted <dir>: files under /downloads/ live on the host and are never packaged; links to them are checked against this folder instead.
+const hosted = val('--hosted', null);
 const inShard = (w) => !shard || shard.includes(w);
 const WIDTHS = [320, 360, 390, 768, 1024, 1440].filter(inShard);
 const AXE_WIDTHS = [320, 390, 768, 1440].filter(inShard);
@@ -223,7 +225,7 @@ try {
       titles.set(r, d.title);
       if (d.h1 !== 1 || d.lang !== 'en' || d.mains !== 1) bad.push(`${r}: h1=${d.h1} lang=${d.lang} main=${d.mains}`);
       if (r !== '/' && ['/about/', '/contact/', '/tournament-rules/', '/fair-play-policy/', '/payment-information/'].includes(r) && !d.current.includes(r)) bad.push(`${r}: aria-current missing`);
-      for (const h of new Set(d.links)) { const u = h.split('#')[0] || r; const rr = await fetch(srv.url + u); if (rr.status !== 200) bad.push(`${r} -> ${h} (${rr.status})`); }
+      for (const h of new Set(d.links)) { const u = h.split('#')[0] || r; if (hosted && u.startsWith('/downloads/')) { if (!existsSync(join(hosted, u.split('?')[0]))) bad.push(`${r} -> ${h} (not in ${hosted})`); continue; } const rr = await fetch(srv.url + u); if (rr.status !== 200) bad.push(`${r} -> ${h} (${rr.status})`); }
     }
     await ctx.close(); }
   check(`structure/links over ${CANONICAL.length} pages: lang, one h1, one main, aria-current, every internal link returns 200`, bad.length === 0, bad.slice(0, 6).join('; '));
