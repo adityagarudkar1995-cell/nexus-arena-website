@@ -58,7 +58,25 @@ if (m) {
     evidenceOk(`approval (${a.role})`, a);
     roles.add(a.role);
   }
-  for (const r of ['owner', 'legal']) if (!roles.has(r)) fail(`no ${r} approval recorded`);
+  // NC84 controlled owner publication route: the owner explicitly directed publication of
+  // truthful FREE-ONLY informational pages while legal counsel review is deferred.
+  // This is NOT a legal approval. Require independently hash-checked written
+  // evidence of the owner's instruction and maintain the ordinary legal route.
+  if (!roles.has('owner')) fail('no owner publication authority recorded');
+  if (!roles.has('legal')) {
+    const d = m.legalReviewDeferral;
+    if (d?.status !== 'deferred_by_owner_for_free_only_information') {
+      fail('no legal approval recorded and no evidenced owner-only deferral');
+    } else {
+      if (d.scope !== 'free_only_information_no_real_money') fail('owner legal-review deferral scope is not limited to free-only informational publication');
+      evidenceOk('owner legal-review deferral (NOT a lawyer approval)', d);
+      if (!m.hostedFinancialState?.statement?.includes('No active production function')) {
+        fail('owner deferral requires explicit evidence that real-money production functions are inactive');
+      }
+      if (cfg.REVIEW_MODE !== false) fail('owner deferral cannot publish draft/placeholder content');
+      console.log('LEGAL REVIEW: DEFERRED BY OWNER (not reviewed or approved by counsel).');
+    }
+  }
   if (!m.hostedFinancialState || !m.hostedFinancialState.statement) fail('hostedFinancialState.statement missing (the site says paid features are off; the hosted state must be confirmed)');
   evidenceOk('hostedFinancialState', m.hostedFinancialState);
   if (!m.thirdPartySdkDisclosure || !m.thirdPartySdkDisclosure.decision) fail('thirdPartySdkDisclosure.decision missing (bundled payment SDK disclosure decision)');
@@ -70,4 +88,5 @@ if (reasons.length) {
   for (const r of reasons) console.error(' - ' + r);
   process.exit(1);
 }
-console.log('FINAL RELEASE GATE: PASS (content hash, approvals and evidence verified). Build, run verify-consistency --final and the smoke test next.');
+const legalReviewed = !!m?.approvals?.some((a) => a.role === 'legal');
+console.log(`FINAL RELEASE GATE: PASS (${legalReviewed ? 'legal approved with evidence' : 'OWNER-ONLY FREE-INFO PUBLICATION; LEGAL REVIEW DEFERRED'}; content and evidence hashes verified).`);

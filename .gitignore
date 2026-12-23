@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Owner/lawyer evidence and absolute local paths must never be published in Git.
+content/approval-manifest.json
 .DS_Store
 .env
 .env.local
