@@ -540,7 +540,14 @@ export const PAGES = [
         </ol>
         <p>The app is distributed from this website only. It is not listed on Google Play. Do not install a copy from any other source.</p>`),
       sec('3. Updates', `
-        <p>When it starts, the app asks our server whether a newer version is available. If there is one, the app can download it from this website, or you can download it from this page yourself. Android asks you to confirm before an update is installed.</p>`),
+        <p>When it starts, the app asks our server whether a newer version is available. If there is one, the app can download it from this website, or you can download it from this page yourself. Android asks you to confirm before an update is installed.</p>
+        <p>If you have version 1.0.6, install version 1.0.7 over it. You do not need to uninstall the old version first.</p>
+        <h3>What changed in version 1.0.7</h3>
+        <ul>
+          <li>The unused payment component made by another company was removed.</li>
+          <li>When the connection or the server does not respond, the app shows a message and lets you try again.</li>
+          <li>Account data kept in the app is cleared when you sign out or switch accounts.</li>
+        </ul>`),
       sec('4. Before you install', `
         <p>The app is only for people aged 18 or over. Read the ${link('privacy-policy', 'Privacy Policy')} and the ${link('terms-of-service', 'Terms and Conditions')}. If the installation does not work, see ${link('support', 'Support and FAQ')}.</p>`),
     ].join('\n'),

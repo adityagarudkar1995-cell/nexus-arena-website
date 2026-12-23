@@ -30,17 +30,17 @@ export const BUSINESS = {
   // a support telephone number, the proprietor's personal name and the current GST status.
 };
 
-// The Android app that visitors can really download today. Checked on 23 Dec 2026 against the live file.
-// Change these values only after a new, original-key-signed APK is live and its hash has been compared.
+// The Android app that visitors download. 1.0.7 facts read from the owner-signed file on 23 Dec 2026.
+// Publish this only after that file is live and its public SHA-256 has been compared.
 export const APP = {
-  version: '1.0.6',
-  code: 7,
-  url: '/downloads/nexus-arena-v1.0.6.apk?v=7',
-  saveAs: 'nexus-arena.apk',
-  sizeMb: '62.7',
+  version: '1.0.7',
+  code: 8,
+  url: '/downloads/nexus-arena-v1.0.7.apk?v=8',
+  saveAs: 'nexus-arena-v1.0.7.apk',
+  sizeMb: '62.1',
   minAndroid: '7.0',
   packageName: 'com.nexusarena.mobile_flutter',
-  sha256: '6f37283e1109f24250cc4096c9b09d6d5752c038b8b714f8db15b8bb90ea1f1c',
+  sha256: '9fca90412a67224410e6900754d3454eab44c257d11d2f90e1ead40b5bee85a3',
 };
 
 // Placeholder for any business fact the owner has not supplied. Rendered visibly and
