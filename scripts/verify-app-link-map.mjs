@@ -6,7 +6,8 @@
 //
 // Usage: node scripts/verify-app-link-map.mjs [--dist <dir>] [--dart <legal_links_service.dart>]
 //   default --dist  = ./public (the generated pages; for a release check pass the unpacked A+C+B tree)
-//   default --dart  = ../../01_ACTIVE_SOURCE/nexus-arena-production-connect/apps/mobile_flutter/lib/services/legal_links_service.dart
+//   default --dart  = apps/mobile_flutter/lib/services/legal_links_service.dart of the platform repository: the checkout named by the
+//                     environment variable NEXUS_PLATFORM_DIR, or a folder called `platform` next to this one
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +17,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const val = (f, d) => (args.includes(f) ? args[args.indexOf(f) + 1] : d);
 const dist = resolve(val('--dist', join(root, 'public')));
-const dart = resolve(val('--dart', join(root, '..', '..', '01_ACTIVE_SOURCE', 'nexus-arena-production-connect', 'apps', 'mobile_flutter', 'lib', 'services', 'legal_links_service.dart')));
+const platform = process.env.NEXUS_PLATFORM_DIR ?? join(root, '..', 'platform');
+const dart = resolve(val('--dart', join(platform, 'apps', 'mobile_flutter', 'lib', 'services', 'legal_links_service.dart')));
 
 // The 13 paths the shipped app opens, pinned here so any drift in the Dart file (or in this site) is a loud failure.
 const PINNED = [
@@ -29,7 +31,11 @@ let failures = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} | ${name}${detail ? ' | ' + detail : ''}`); if (!ok) failures++; };
 
 check('Dart link source exists', existsSync(dart), dart);
-const src = existsSync(dart) ? readFileSync(dart, 'utf8') : '';
+if (!existsSync(dart)) {
+  console.log('Without the app source there is nothing to compare. Set NEXUS_PLATFORM_DIR to a checkout of the platform repository, or pass --dart <file>.');
+  process.exit(1);
+}
+const src = readFileSync(dart, 'utf8');
 const found = [...src.matchAll(/LegalLink\(\s*'([^']*)'\s*,\s*'([^']*)'\s*,?\s*\)/g)].map((m) => ({ title: m[1], path: m[2] }));
 check('app declares exactly 13 website paths', found.length === 13, `found ${found.length}`);
 check('app base URL is https://nexusarena.live', /defaultValue:\s*'https:\/\/nexusarena\.live'/.test(readFileSync(join(dirname(dart), '..', 'config', 'app_config.dart'), 'utf8')));
